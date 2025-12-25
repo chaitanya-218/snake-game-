@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    /* 🌑 Backgrounds */
+    --background-color: #0f1115;
+    --surface-color: #151821;
+    --board-color: #11141b;
+
+    /* 🎨 Accents */
+    --fill-color: #7fd36b;     /* snake */
+    --bg-food-color: #f08c3a;  /* food */
+
+    /* 📝 Text */
+    --text-color: #e6e6e6;
+    --text-muted: #9aa0a6;
+
+    /* 🧱 Borders */
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    /* Font Sizes */
+    --font-size-xs: 8px;
+    --font-size-sm: 10px;
+    --font-size-md: 12px;
+    --font-size-lg: 14px;
+    --font-size-xl: 16px;
+    --font-size-xxl: 18px;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 40px;
+
+    /* Radius */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+    --border-radius-xxl: 20px;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body{
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+main, section{
+    width: 100%;
+    height: 100%;
+}
+
+section{
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+}
+
+/* ℹ️ Info Bar */
+section .infos{
+    display: flex;
+    justify-content: space-between;
+}
+
+.info{
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--surface-color);
+    color: var(--text-muted);
+}
+
+/* 🟩 Board */
+.board{
+    flex-grow: 1;
+    background-color: var(--board-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(50px, 1fr));
+    padding: 4px;
+}
+
+/* ⬛ Cells */
+.block{
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+}
+
+/* 🐍 Snake */
+.fill{
+    background-color: var(--fill-color);
+    box-shadow: 0 0 6px rgba(127, 211, 107, 0.4);
+}
+
+/* 🍎 Food */
+.food{
+    background-color: var(--bg-food-color);
+    box-shadow: 0 0 6px rgba(240, 140, 58, 0.5);
+}
+
+/* 🪟 Modal */
+.modal{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(6px);
+    font-size: var(--font-size-xl);
+}
+
+/* 🎮 Modal Content */
+.modal .start-game,
+.modal .Game-over{
+    background-color: var(--surface-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal .Game-over{
+    display: none;
+}
+
+/* 🔘 Buttons */
+.btn{
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background-color: var(--fill-color);
+    color: #0b0d10;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.btn:hover{
+    cursor: pointer;
+    background-color: var(--bg-food-color);
+    transform: translateY(-1px);
+}
